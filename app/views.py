@@ -27,16 +27,11 @@ from .forms import (
 )
 
 # =====================================================
-# HOME REDIRECT (ROLE BASED) → LOGIN REQUIRED
+# PUBLIC HOME AND ROLE-BASED DASHBOARD
 # =====================================================
-
-
-@login_required
 def home_redirect(request):
-
-    # ✅ EXTRA SAFETY (VERY IMPORTANT)          ##add neww
     if not request.user.is_authenticated:
-        return redirect("login")
+        return render(request, "app/landing.html")
 
     try:
         profile = UserProfile.objects.get(user=request.user)
