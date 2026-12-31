@@ -1,0 +1,4 @@
+{
+  "buildCommand": "python manage.py collectstatic --noinput && python manage.py migrate --check && python manage.py verify_deployment",
+  "regions": ["bom1"]
+}

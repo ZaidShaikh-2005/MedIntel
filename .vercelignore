@@ -1,0 +1,13 @@
+.env*
+*.sqlite3
+*.sqlite3-*
+*.sql
+*.dump
+media/
+__pycache__/
+docs/
+.github/
+*.pyc
+.venv/
+staticfiles/
+runtime.txt
