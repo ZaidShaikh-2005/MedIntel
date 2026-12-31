@@ -1,0 +1,9 @@
+<div class="item person">
+ <span class="avatar">{% if doctor.photo %}<img src="{{ doctor.photo.url }}" alt="">{% else %}{{ doctor.full_name|default:doctor.user.username|first|upper }}{% endif %}</span>
+ <div><h3>Dr. {{ doctor.full_name|default:doctor.user.username }}</h3><p>{{ doctor.specialization|default:"Specialty not listed" }}{% if doctor.qualification %} · {{ doctor.qualification }}{% endif %}</p></div>
+</div>
+<div class="doctor-info">
+ <p><svg class="i" aria-hidden="true"><use href="#i-map-pin"/></svg>{{ doctor.clinic_location|default:"Location not listed" }}</p>
+ <p><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>{{ doctor.available_days|default:"Hours not listed" }} {% if doctor.available_from %} · {{ doctor.available_from|time:"g:i A" }} – {{ doctor.available_to|time:"g:i A" }}{% endif %}</p>
+ <p><svg class="i" aria-hidden="true"><use href="#i-wallet"/></svg>Online ₹{{ doctor.online_fee }} · In person ₹{{ doctor.offline_fee }}</p>
+</div>
