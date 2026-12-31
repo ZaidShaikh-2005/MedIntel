@@ -1,0 +1,16 @@
+{% extends 'app/base.html' %}
+{% block title %}Your profile{% endblock %}
+{% block content %}
+<div class="wrap page compact">
+ <div class="pagehead"><a class="text-link" href="{% url 'home' %}"><svg class="i" aria-hidden="true"><use href="#i-arrow-left"/></svg>Dashboard</a><h1>Your profile</h1></div>
+ <div class="panel">
+  {% if doctor %}{% include 'app/appointments/doctor_card.html' %}{% else %}
+   <div class="item person"><span class="avatar">{% if patient.photo %}<img src="{{ patient.photo.url }}" alt="">{% else %}{{ patient.full_name|default:request.user.username|first|upper }}{% endif %}</span>
+   <div><h3>{{ patient.full_name|default:request.user.username }}</h3><p>Patient ID · {{ patient.patient_id }}</p></div></div>
+  {% endif %}
+  <dl><dt>Username</dt><dd>{{ request.user.username }}</dd><dt>Email</dt><dd>{{ request.user.email|default:"—" }}</dd>
+  {% if patient %}<dt>Age</dt><dd>{{ patient.age|default:"—" }}</dd><dt>Gender</dt><dd>{{ patient.gender|default:"—" }}</dd><dt>Locality</dt><dd>{{ patient.locality|default:"—" }}</dd><dt>City</dt><dd>{{ patient.city|default:"—" }}</dd><dt>State</dt><dd>{{ patient.state|default:"—" }}</dd><dt>Postal code</dt><dd>{{ patient.zipcode|default:"—" }}</dd>{% endif %}</dl>
+  <a class="btn primary small" href="{% if doctor %}{% url 'doctor-profile' %}{% else %}{% url 'patient-profile' %}{% endif %}"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg>Edit profile</a>
+ </div>
+</div>
+{% endblock %}

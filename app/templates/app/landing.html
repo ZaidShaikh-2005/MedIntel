@@ -1,0 +1,74 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block title %}Health records and appointments{% endblock %}
+{% block head %}<meta name="description" content="Explore MedIntel, a health monitoring demo for recording vitals, tracking symptoms and managing appointments.">
+<link rel="preload" href="{% static 'app/heart.webp' %}" as="image">{% endblock %}
+{% block body_class %}landing{% endblock %}
+{% block content %}
+<section id="overview" class="hero">
+ <div class="wrap hero-layout">
+  <div class="hero-copy">
+   <div class="eyebrow"><svg class="i" aria-hidden="true"><use href="#i-activity"/></svg>Remote health monitoring</div>
+   <h1>Your health,<br><em>in one place.</em></h1>
+   <p>Track your vitals, record symptoms and book appointments. Keep your health history together for your next visit.</p>
+   <div class="actions"><a class="btn primary" href="{% url 'select-registration' %}">Get started <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    <a class="btn line" href="#demo"><svg class="i" aria-hidden="true"><use href="#i-circle-play"/></svg>View demo</a></div>
+   <div class="caption"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg>Portfolio demo. Use fictional records only.</div>
+  </div>
+  <div class="illustration" role="img" aria-label="Illustration of a heart with sample readings of 72 beats per minute and 98 percent blood oxygen.">
+   <img class="heart" src="{% static 'app/heart.webp' %}" alt="" fetchpriority="high">
+   <div class="metric pulse"><div><span><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg>Heart rate</span><strong>72 <small>bpm</small></strong></div>
+    <svg class="wave" viewBox="0 0 90 46" fill="none" aria-hidden="true"><path d="M1 25h11l5-8 6 12 5-4h7l5-20 8 36 6-21 5 5h8l4-5 5 5h13"/></svg>
+   </div>
+   <div class="metric oxygen"><div class="ring"><svg class="i" aria-hidden="true"><use href="#i-droplets"/></svg></div><div><span>Blood oxygen</span><strong>98<small>%</small></strong></div></div>
+  </div>
+ </div>
+</section>
+<section id="features" class="wrap features">
+ <h2 class="sr-only">MedIntel features</h2>
+ <a href="#demo" class="feature" data-demo="heart"><span class="tile"><svg class="i" aria-hidden="true"><use href="#i-activity"/></svg></span><div><h3>Vital tracking</h3><p>Compare heart rate, oxygen and blood pressure across visits.</p></div><svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+ <a href="#demo" class="feature lilac" data-demo="symptoms"><span class="tile"><svg class="i" aria-hidden="true"><use href="#i-clipboard-list"/></svg></span><div><h3>Symptom journal</h3><p>Save the symptoms you want to discuss with your doctor.</p></div><svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+ <a href="#demo" class="feature sky" data-demo="visits"><span class="tile"><svg class="i" aria-hidden="true"><use href="#i-calendar-days"/></svg></span><div><h3>Appointments</h3><p>Browse doctors and pick a time for a consultation.</p></div><svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+</section>
+<section id="demo" class="wrap section demo">
+ <div class="section-intro">
+  <div class="eyebrow"><svg class="i" aria-hidden="true"><use href="#i-panels-top-left"/></svg>Interactive demo</div>
+  <h2>A closer look at <br><em>your dashboard.</em></h2>
+  <p>Explore a sample patient record. Switch between readings, symptoms and appointments without signing in.</p>
+  <div class="choices" role="group" aria-label="Choose a demo">
+   <button data-demo="heart" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-chart-no-axes-combined"/></svg>Vitals</button>
+   <button data-demo="symptoms" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-clipboard-list"/></svg>Symptoms</button>
+   <button data-demo="visits" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-calendar-days"/></svg>Visits</button>
+  </div>
+ </div>
+ <div class="panel preview">
+  <div class="split"><strong>Patient overview</strong><span class="tag">Sample data</span></div>
+  <div data-panel="heart">
+   <div class="split"><div><span id="demo-label">Heart rate</span><h3 id="demo-value">72 bpm</h3></div>
+   <select id="metric-select" aria-label="Change reading"><option>Heart rate</option><option>Blood oxygen</option><option>Temperature</option></select></div>
+   <svg class="chart" viewBox="0 0 420 130" aria-hidden="true">
+    <defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#8397ff" stop-opacity=".38"/><stop offset="1" stop-color="#8397ff" stop-opacity="0"/></linearGradient></defs>
+    <path d="M0 20H420M0 65H420M0 110H420" stroke="#31374e" stroke-dasharray="4 4"/>
+    <path id="area" fill="url(#wash)"/><path id="trace" fill="none" stroke="#a4afff" stroke-width="3" stroke-linejoin="round"/>
+    <g id="dots"></g>
+   </svg>
+   <div class="days"></div><div class="caption" id="week-summary" aria-live="polite">Sample week · Monday to Sunday</div>
+  </div>
+  <div data-panel="symptoms" hidden><h3>Symptom journal</h3><p>Symptoms saved for the next visit</p>
+   <div class="chips"><span>Headache</span><span>Fatigue</span><span>Sore throat</span></div>
+   <a class="text-link" href="{% url 'select-registration' %}">Create a demo account <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+  <div data-panel="visits" hidden><h3>Upcoming visits</h3>
+   <div class="item"><span class="tile"><svg class="i" aria-hidden="true"><use href="#i-calendar-check"/></svg></span><div><strong>Dr. Anya Rao</strong><p>General medicine · Mon, 10:30 AM</p></div></div>
+   <div class="item"><span class="tile"><svg class="i" aria-hidden="true"><use href="#i-calendar-days"/></svg></span><div><strong>Dr. Kiran Roy</strong><p>Cardiology · Fri, 3:00 PM</p></div></div>
+  </div>
+ </div>
+</section>
+<section id="faq" class="wrap section faq">
+ <div class="section-intro"><div class="eyebrow"><svg class="i" aria-hidden="true"><use href="#i-circle-help"/></svg>FAQ</div><h2>Common <em>questions.</em></h2></div>
+ <div>
+  <details><summary>Who can use MedIntel? <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Choose a patient account to record vitals and book demo appointments, or a doctor account to review appointments and the records associated with them.</p></details>
+  <details><summary>Can I try it without an account? <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. The <a href="#demo">interactive demo</a> uses fictional readings. Sign in to save entries or try booking a visit.</p></details>
+  <details><summary>Should I enter real health information? <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. MedIntel is a portfolio project. Use fictional information and sample images only. The symptom analyzer uses a sample dataset and cannot diagnose a medical condition.</p></details>
+ </div>
+</section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{{ form.non_field_errors }}
+{% for field in form %}
+ {% if field.is_hidden %}{{ field }}{% else %}
+ <div class="field{% if field.name == 'ecg' or field.name == 'ecg_image' or field.name == 'photo' %} wide{% endif %}">
+  <div class="split"><label for="{{ field.id_for_label }}">{{ field.label }}{% if field.name == 'heart_rate' %} (bpm){% elif field.name == 'temperature' %} (°C){% elif field.name == 'oxygen_level' %} (%){% elif field.name == 'glucose_level' %} (mg/dL){% elif field.name == 'systolic_bp' or field.name == 'diastolic_bp' %} (mmHg){% elif field.name == 'weight' %} (kg){% endif %}</label>
+  {% if signin and field.name == 'password' %}<a class="text-link" href="{% url 'password_reset' %}">Forgot password?</a>{% endif %}</div>
+  {{ field }}
+  {% if field.help_text %}<div class="hint" id="{{ field.auto_id }}_helptext">{{ field.help_text|safe }}</div>{% endif %}
+  {{ field.errors }}
+ </div>
+ {% endif %}
+{% endfor %}

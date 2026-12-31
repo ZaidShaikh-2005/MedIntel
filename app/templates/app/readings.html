@@ -1,0 +1,14 @@
+<div class="stats">
+ <div class="panel"><span><svg class="i" aria-hidden="true"><use href="#i-heart-pulse"/></svg>Heart rate</span><strong>{{ record.heart_rate }} <small>bpm</small></strong></div>
+ <div class="panel"><span><svg class="i" aria-hidden="true"><use href="#i-thermometer"/></svg>Temperature</span><strong>{{ record.temperature }} <small>°C</small></strong></div>
+ <div class="panel"><span><svg class="i" aria-hidden="true"><use href="#i-droplets"/></svg>Blood oxygen</span><strong>{{ record.oxygen_level }} <small>%</small></strong></div>
+ <div class="panel"><span><svg class="i" aria-hidden="true"><use href="#i-activity"/></svg>Blood pressure</span><strong>{{ record.systolic_bp }}/{{ record.diastolic_bp }} <small>mmHg</small></strong></div>
+ <div class="panel"><span><svg class="i" aria-hidden="true"><use href="#i-droplet"/></svg>Glucose</span><strong>{{ record.glucose_level }} <small>mg/dL</small></strong></div>
+ <div class="panel"><span><svg class="i" aria-hidden="true"><use href="#i-scale"/></svg>Weight</span><strong>{{ record.weight }} <small>kg</small></strong></div>
+</div>
+{% if record.ecg or record.ecg_image %}
+<div class="panel"><h3>ECG report</h3>
+ {% if record.ecg %}<p>{{ record.ecg|linebreaksbr }}</p>{% endif %}
+ {% if record.ecg_image %}<a href="{{ record.ecg_image.url }}"><img src="{{ record.ecg_image.url }}" class="ecg" alt="View full ECG report"></a>{% endif %}
+</div>
+{% endif %}

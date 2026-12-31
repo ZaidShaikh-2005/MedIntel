@@ -1,237 +1,58 @@
-<!doctype html>
-{% load static %}
+{% load static %}<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    >
-
-    <title>Health Monitor {% block title %}{% endblock title %}</title>
-    <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64" href="{% static 'app/images/favicon.ico' %}">
-    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'app/images/apple-touch-icon.png' %}">
-
-    <style>
-        body {
-            background: linear-gradient(180deg, #0f1c1e, #081214);
-            color: #eafdfc;
-            min-height: 100vh;
-        }
-
-        .navbar {
-            background: linear-gradient(135deg, #0f3d3e, #062b2c);
-            box-shadow: 0 4px 30px rgba(0,0,0,.7);
-        }
-
-        .navbar-brand {
-            color: #2fe3c2 !important;
-            font-weight: 700;
-        }
-
-        .nav-link {
-            color: #2fe3c2 !important;
-            font-weight: 600;
-        }
-
-        .dropdown-menu {
-            background: #0f1c1e;
-            border-radius: 14px;
-            border: 1px solid rgba(47,227,194,.3);
-        }
-
-        .dropdown-item {
-            color: #eafdfc;
-            border-radius: 10px;
-        }
-
-        .dropdown-item:hover {
-            background: linear-gradient(135deg, #2fe3c2, #1dbf9f);
-            color: #081214;
-        }
-
-        .nav-avatar{
-            width:38px;
-            height:38px;
-            border-radius:50%;
-            background:#1dbf9f;
-            color:#022;
-            display:inline-flex;
-            align-items:center;
-            justify-content:center;
-            font-weight:bold;
-            overflow:hidden;
-        }
-
-        .nav-avatar img{
-            width:100%;
-            height:100%;
-            object-fit:cover;
-            border-radius:50%;
-        }
-
-        footer {
-            background: linear-gradient(135deg, #062b2c, #0f3d3e);
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090c19">
+  <title>{% block title %}Health monitoring{% endblock %} · MedIntel</title>
+  <link rel="icon" type="image/x-icon" sizes="16x16 24x24 32x32 48x48 64x64" href="{% static 'app/images/favicon.ico' %}">
+  <link rel="apple-touch-icon" href="{% static 'app/images/apple-touch-icon.png' %}">
+  <link rel="preload" href="{% static 'app/dm-sans.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'app/medintel.css' %}">
+  <script defer src="{% static 'app/medintel.js' %}"></script>
+  {% block head %}{% endblock %}
 </head>
-
-<body>
-
-<nav class="navbar navbar-expand-lg navbar-dark">
-    <div class="container">
-
-        <a class="navbar-brand d-flex align-items-center"
-           href="{% if request.user.is_authenticated %}{% url 'home' %}{% else %}{% url 'login' %}{% endif %}">
-            <img src="{% static 'app/images/logo.png' %}" height="36" class="me-2">
-            Health Monitor
-        </a>
-
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                data-bs-target="#navbarSupportedContent">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-
-            <!-- LEFT MENU -->
-            <ul class="navbar-nav me-auto">
-                {% if request.user.is_authenticated and request.user.userprofile %}
-                    {% with role=request.user.userprofile.role %}
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle fw-bold"
-                           href="#" data-bs-toggle="dropdown">
-                            ☰ Services
-                        </a>
-                        <ul class="dropdown-menu">
-
-                            {% if role == "PATIENT" %}
-                            <li>
-                                <a class="dropdown-item" href="{% url 'patient-dashboard' %}">
-                                    🏠 Patient Dashboard
-                                </a>
-                            </li>
-
-                            <li>
-                                <a class="dropdown-item" href="{% url 'add-health-record' %}">
-                                    ➕ Add Health Data
-                                </a>
-                            </li>
-
-                            <!-- ✅ ONLY NEW ADDITION -->
-                            <li>
-                                <a class="dropdown-item" href="{% url 'ai-analyzer' %}">
-                                    🤖 AI Health Analyzer
-                                </a>
-                            </li>
-
-                            <li>
-                                <a class="dropdown-item" href="{% url 'patient-symptoms' %}">
-                                    🧾 Symptoms Checker
-                                </a>
-                            </li>
-                            {% endif %}
-
-                            {% if role == "DOCTOR" %}
-                            <li>
-                                <a class="dropdown-item" href="{% url 'doctor-dashboard' %}">
-                                    🩺 Doctor Dashboard
-                                </a>
-                            </li>
-                            {% endif %}
-
-                        </ul>
-                    </li>
-                    {% endwith %}
-                {% endif %}
-            </ul>
-
-            <!-- RIGHT MENU -->
-            <ul class="navbar-nav ms-auto">
-            {% if request.user.is_authenticated %}
-                <li class="nav-item dropdown">
-
-                    <a class="nav-link dropdown-toggle d-flex align-items-center gap-2"
-                       href="#" data-bs-toggle="dropdown">
-
-                        <div class="nav-avatar">
-                            {% if request.user.userprofile.role == "DOCTOR" and request.user.doctor.photo %}
-                                <img src="{{ request.user.doctor.photo.url }}">
-                            {% elif request.user.userprofile.role == "PATIENT" and request.user.patient.photo %}
-                                <img src="{{ request.user.patient.photo.url }}">
-                            {% else %}
-                                {{ request.user.username|first|upper }}
-                            {% endif %}
-                        </div>
-
-                        {{ request.user.username }}
-                    </a>
-
-                    <ul class="dropdown-menu dropdown-menu-end">
-
-                        {% with role=request.user.userprofile.role %}
-                            {% if role == "PATIENT" %}
-                                <li>
-                                    <a class="dropdown-item" href="{% url 'patient-view-profile' %}">
-                                        👁 View Profile
-                                    </a>
-                                </li>
-                                <li>
-                                    <a class="dropdown-item" href="{% url 'patient-profile' %}">
-                                        ✏️ Edit Profile
-                                    </a>
-                                </li>
-                            {% elif role == "DOCTOR" %}
-                                <li>
-                                    <a class="dropdown-item" href="{% url 'doctor-view-profile' %}">
-                                        👁 View Profile
-                                    </a>
-                                </li>
-                                <li>
-                                    <a class="dropdown-item" href="{% url 'doctor-profile' %}">
-                                        ✏️ Edit Profile
-                                    </a>
-                                </li>
-                            {% endif %}
-                        {% endwith %}
-
-                        <li>
-                            <a class="dropdown-item" href="{% url 'passwordchange' %}">
-                                🔒 Change Password
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item" href="{% url 'logout' %}">
-                                🚪 Logout
-                            </a>
-                        </li>
-                    </ul>
-                </li>
-            {% else %}
-                <li class="nav-item">
-                    <a class="nav-link" href="{% url 'login' %}">Login</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="{% url 'select-registration' %}">Register</a>
-                </li>
-            {% endif %}
-            </ul>
-        </div>
+<body class="{% block body_class %}workspace{% endblock %}">
+{% include 'app/icons.html' %}
+<a href="#main" class="skip">Skip to content</a>
+<header class="header">
+ <div class="wrap nav">
+  <a class="brand" href="{% url 'home' %}"><svg class="i" aria-hidden="true"><use href="#i-heart-pulse"/></svg>MedIntel</a>
+  {% if request.user.is_authenticated %}
+   <nav id="navigation" aria-label="Main">
+    <a href="{% url 'home' %}">Dashboard</a>
+    {% if request.user.userprofile.role == 'PATIENT' %}
+    <a href="{% url 'add-health-record' %}">Add record</a><a href="{% url 'patient-symptoms' %}">Symptoms</a><a href="{% url 'ai-analyzer' %}">Analyzer</a><a href="{% url 'doctor-list' %}">Doctors</a>
+    {% endif %}
+   </nav>
+   <details class="account">
+    <summary><span class="avatar sm">{{ request.user.username|first|upper }}</span><span>{{ request.user.username }}</span><svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+    <div class="dropdown">
+     {% if request.user.userprofile.role == 'DOCTOR' %}
+     <a href="{% url 'doctor-view-profile' %}"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>View profile</a><a href="{% url 'doctor-profile' %}"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg>Edit profile</a>
+     {% elif request.user.userprofile.role == 'PATIENT' %}
+     <a href="{% url 'patient-view-profile' %}"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>View profile</a><a href="{% url 'patient-profile' %}"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg>Edit profile</a>
+     {% endif %}
+     <a href="{% url 'passwordchange' %}"><svg class="i" aria-hidden="true"><use href="#i-key-round"/></svg>Change password</a>
+     <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit"><svg class="i" aria-hidden="true"><use href="#i-log-out"/></svg>Sign out</button></form>
     </div>
-</nav>
-
-<div class="container mt-4 mb-5">
-    {% block content %}{% endblock content %}
-</div>
-
-<footer class="container-fluid text-center p-4">
-    <hr>
-    <small>© 2026 Shaikh Zaid — Health Monitoring System</small>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/js/bootstrap.bundle.min.js"></script>
-
+   </details>
+  {% else %}
+   <nav id="navigation" aria-label="Main">
+    <a href="{% url 'home' %}#overview">Overview</a>
+    <a href="{% url 'home' %}#features">Features</a>
+    <a href="{% url 'home' %}#demo">Explore demo</a>
+    <a href="{% url 'home' %}#faq">FAQ</a>
+   </nav>
+   <div class="nav-actions"><a class="login-link" href="{% url 'login' %}">Sign in</a><a class="btn primary small" href="{% url 'select-registration' %}">Get started <svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
+  {% endif %}
+  <button class="toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
+ </div>
+</header>
+<main id="main">
+ {% if messages %}<div class="wrap notices" role="status">{% for message in messages %}<div class="notice {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+ {% block content %}{% endblock %}
+</main>
+<footer><div class="wrap foot"><a class="brand" href="{% url 'home' %}"><svg class="i" aria-hidden="true"><use href="#i-heart-pulse"/></svg>MedIntel</a><span>Portfolio demo · Use fictional records only.</span><span>© {% now "Y" %} Shaikh Zaid</span></div></footer>
 </body>
 </html>
