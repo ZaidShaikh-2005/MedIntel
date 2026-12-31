@@ -173,7 +173,6 @@ def add_health_record(request):
     patient = get_object_or_404(Patient, user=request.user)
 
     if request.method == "POST":
-        print("FILES 👉", request.FILES)  # DEBUG (yahan image dikhegi)
 
         form = HealthRecordForm(
             request.POST,
@@ -187,8 +186,6 @@ def add_health_record(request):
 
             messages.success(request, "Health record added successfully")
             return redirect("patient-dashboard")
-        else:
-            print("FORM ERRORS 👉", form.errors)
 
     else:
         form = HealthRecordForm()
@@ -465,7 +462,6 @@ def patient_profile(request):
     patient = get_object_or_404(Patient, user=request.user)
 
     if request.method == "POST":
-        print("FILES 👉", request.FILES)  # DEBUG (ab yahan photo dikhegi)
 
         form = PatientProfileForm(request.POST, instance=patient)
 

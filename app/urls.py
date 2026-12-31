@@ -4,6 +4,7 @@ from django.conf.urls.static import static
 from django.contrib.auth import views as auth_views
 
 from . import views
+from .private_media import private_media
 from .forms import (
     LoginForm,
     MyPasswordChangeForm,
@@ -12,9 +13,10 @@ from .forms import (
 )
 
 urlpatterns = [
+    path("private-media/<path:pathname>", private_media, name="private-media"),
 
     # =====================================================
-    # ROOT → ROLE BASED REDIRECT (LOGIN REQUIRED)
+    # PUBLIC HOME OR ROLE-BASED DASHBOARD
     # =====================================================
     path(
         "",
